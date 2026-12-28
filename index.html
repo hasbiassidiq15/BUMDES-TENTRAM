@@ -389,6 +389,37 @@
 
     reveals.forEach(el => observer.observe(el));
   </script>
+<!-- Audio & Tombol Musik Sunda Melayang -->
+  <audio id="bg-music" loop>
+    <source src="lagu_sunda.mp3" type="audio/mpeg" />
+  </audio>
 
+  <button
+    id="music-toggle"
+    onclick="toggleMusic()"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-full shadow-lg border border-emerald-500/40 text-xs sm:text-sm font-semibold transition-all duration-300"
+    title="Putar / Jeda Musik Sunda"
+  >
+    <span id="music-icon" class="text-base">🎵</span>
+    <span id="music-text">Putar Musik</span>
+  </button>
+
+  <script>
+    function toggleMusic() {
+      const audio = document.getElementById('bg-music');
+      const icon = document.getElementById('music-icon');
+      const text = document.getElementById('music-text');
+
+      if (audio.paused) {
+        audio.play();
+        icon.textContent = '⏸️';
+        text.textContent = 'Jeda Musik';
+      } else {
+        audio.pause();
+        icon.textContent = '🎵';
+        text.textContent = 'Putar Musik';
+      }
+    }
+  </script>
 </body>
 </html>
