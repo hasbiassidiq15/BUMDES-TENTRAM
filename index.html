@@ -6,44 +6,101 @@
   <title>BUMDes Tentram — Desa Genteng, Sumedang</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    /* Animasi gulir halus (reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Jarak atas saat klik menu navbar */
+    section {
+      scroll-margin-top: 72px;
+    }
   </style>
+  <script>
+    // Cek preferensi mode gelap/terang sebelum halaman tampil agar tidak berkedip
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300">
+
+  <!-- Info Bar: Hari, Tanggal, Jam & Cuaca -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 border-b border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span id="live-date">Memuat tanggal...</span>
+        <span class="opacity-40">|</span>
+        <span id="live-clock" class="font-semibold text-white">--:--:-- WIB</span>
+      </div>
+      <div id="live-weather" class="flex items-center gap-1.5 font-medium">
+        <span>Memuat cuaca Desa Genteng...</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#beranda" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-lg bg-emerald-700 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
           BT
         </div>
         <div class="leading-tight">
-          <div class="font-bold text-slate-900 text-base">BUMDes Tentram</div>
-          <div class="text-xs text-slate-500">Desa Genteng, Sumedang</div>
+          <div class="font-bold text-slate-900 dark:text-white text-base">BUMDes Tentram</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Desa Genteng, Sumedang</div>
         </div>
       </a>
 
       <!-- Menu Desktop -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#beranda" class="hover:text-emerald-700 transition">Beranda</a>
-        <a href="#tentang" class="hover:text-emerald-700 transition">Tentang Kami</a>
-        <a href="#unit-usaha" class="hover:text-emerald-700 transition">Unit Usaha</a>
-        <a href="#transparansi" class="hover:text-emerald-700 transition">Transparansi</a>
-        <a href="#kontak" class="hover:text-emerald-700 transition">Kontak</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#beranda" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Beranda</a>
+        <a href="#tentang" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Tentang Kami</a>
+        <a href="#unit-usaha" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Unit Usaha</a>
+        <a href="#transparansi" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Transparansi</a>
+        <a href="#kontak" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Kontak</a>
       </nav>
 
-      <!-- Tombol WA -->
-      <a href="https://wa.me/6281901269296?text=Halo%20Admin%20BUMDes%20Tentram%20Desa%20Genteng,%20saya%20ingin%20bertanya%20mengenai%20layanan."
-         target="_blank"
-         class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-        <span>Hubungi WA</span>
-      </a>
+      <!-- Aksi Kanan: Mode Gelap/Terang & Tombol WA -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Ganti Mode Gelap/Terang"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <!-- Ikon Matahari (tampil di mode gelap) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Ikon Bulan (tampil di mode terang) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="https://wa.me/6281901269296?text=Halo%20Admin%20BUMDes%20Tentram%20Desa%20Genteng,%20saya%20ingin%20bertanya%20mengenai%20layanan."
+           target="_blank"
+           class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+          <span>Hubungi WA</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -76,53 +133,53 @@
   </section>
 
   <!-- Tentang Kami / Keunggulan -->
-  <section id="tentang" class="py-16 sm:py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="tentang" class="py-16 sm:py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="max-w-2xl mb-12">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Tentang BUMDes Tentram</h2>
-        <p class="text-slate-600 leading-relaxed">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-3">Tentang BUMDes Tentram</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
           BUMDes Tentram hadir sebagai motor penggerak ekonomi lokal di Desa Genteng, Kecamatan Sukasari, Kabupaten Sumedang. Kami berfokus mengelola potensi desa dan menghadirkan layanan praktis bagi warga dengan prinsip <strong>akuntabel, terbuka, dan berkelanjutan</strong>.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">01</div>
-          <h3 class="font-bold text-slate-900 text-lg mb-2">Resmi & Terkelola Rapi</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Didukung administrasi, SOP, dan pencatatan keuangan yang terstruktur serta transparan.</p>
+        <div class="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2">Resmi & Terkelola Rapi</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Didukung administrasi, SOP, dan pencatatan keuangan yang terstruktur serta transparan.</p>
         </div>
 
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">02</div>
-          <h3 class="font-bold text-slate-900 text-lg mb-2">Layanan Dekat Warga</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Memenuhi kebutuhan harian dan transaksi keuangan masyarakat Desa Genteng tanpa harus bepergian jauh.</p>
+        <div class="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2">Layanan Dekat Warga</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Memenuhi kebutuhan harian dan transaksi keuangan masyarakat Desa Genteng tanpa harus bepergian jauh.</p>
         </div>
 
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">03</div>
-          <h3 class="font-bold text-slate-900 text-lg mb-2">Berorientasi Kemajuan Desa</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">Hasil usaha dikelola kembali untuk pengembangan usaha dan kontribusi Pendapatan Asli Desa (PADes).</p>
+        <div class="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2">Berorientasi Kemajuan Desa</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Hasil usaha dikelola kembali untuk pengembangan usaha dan kontribusi Pendapatan Asli Desa (PADes).</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Unit Usaha -->
-  <section id="unit-usaha" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="unit-usaha" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-emerald-700 font-semibold text-sm uppercase tracking-wider">Layanan Kami</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">Unit Usaha Aktif</h2>
-        <p class="text-slate-600 text-sm sm:text-base">Pilih layanan yang Anda butuhkan dan hubungi admin masing-masing unit.</p>
+        <span class="text-emerald-700 dark:text-emerald-400 font-semibold text-sm uppercase tracking-wider">Layanan Kami</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-3">Unit Usaha Aktif</h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">Pilih layanan yang Anda butuhkan dan hubungi admin masing-masing unit.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Divisi Ayam -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="inline-block text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-md mb-4">Peternakan</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Divisi Peternakan Ayam</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            <span class="inline-block text-xs font-semibold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 px-2.5 py-1 rounded-md mb-4">Peternakan</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Divisi Peternakan Ayam</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
               Menyediakan pasokan ayam berkualitas untuk kebutuhan konsumsi rumah tangga, warung makan, maupun acara hajatan warga Desa Genteng dengan ketersediaan stok terjaga.
             </p>
           </div>
@@ -134,11 +191,11 @@
         </div>
 
         <!-- BRILink -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="inline-block text-xs font-semibold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md mb-4">Keuangan</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Layanan BRILink (Unit 1 & 2)</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            <span class="inline-block text-xs font-semibold bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 px-2.5 py-1 rounded-md mb-4">Keuangan</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Layanan BRILink (Unit 1 & 2)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
               Transfer antarbank, tarik & setor tunai, bayar tagihan (listrik, BPJS, PDAM), serta beli pulsa dan token listrik di dua titik lokasi strategis tanpa perlu antre.
             </p>
           </div>
@@ -150,17 +207,17 @@
         </div>
 
         <!-- Jual Beli & Usaha Baru -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="inline-block text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md mb-4">Pengembangan</span>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Unit Jual Beli & Usaha Baru</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            <span class="inline-block text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 px-2.5 py-1 rounded-md mb-4">Pengembangan</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Unit Jual Beli & Usaha Baru</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
               Mendukung kebutuhan perdagangan masyarakat serta pengembangan unit usaha baru desa untuk memperluas manfaat ekonomi bagi warga sekitar.
             </p>
           </div>
           <a href="https://wa.me/6281901269296?text=Halo,%20saya%20ingin%20info%20selengkapnya%20mengenai%20Unit%20Jual%20Beli%20BUMDes%20Tentram."
              target="_blank"
-             class="block text-center w-full bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold py-2.5 rounded-lg transition">
+             class="block text-center w-full bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-sm font-semibold py-2.5 rounded-lg transition">
             Info Selengkapnya
           </a>
         </div>
@@ -169,8 +226,8 @@
   </section>
 
   <!-- Transparansi & Dokumentasi -->
-  <section id="transparansi" class="py-16 sm:py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="transparansi" class="py-16 sm:py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="bg-emerald-900 text-white rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="max-w-xl">
           <h2 class="text-2xl sm:text-3xl font-bold mb-3">Kegiatan & Transparansi</h2>
@@ -178,7 +235,6 @@
             Sebagai wujud pertanggungjawaban kepada masyarakat dan Pemerintah Desa Genteng, kami secara berkala mempublikasikan dokumentasi kegiatan operasional, rapat pengurus, serta ringkasan perkembangan unit usaha.
           </p>
         </div>
-        <!-- GANTI: Link Google Drive (Mode View-Only) jika folder laporan/galeri sudah siap -->
         <a href="https://drive.google.com"
            target="_blank"
            class="shrink-0 bg-white text-emerald-900 hover:bg-emerald-50 font-semibold px-6 py-3 rounded-lg transition text-sm">
@@ -189,7 +245,7 @@
   </section>
 
   <!-- Footer / Kontak -->
-  <footer id="kontak" class="bg-slate-900 text-slate-300 py-14">
+  <footer id="kontak" class="bg-slate-900 dark:bg-black text-slate-300 py-14 border-t border-slate-800 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10">
       <div>
         <h3 class="text-white text-xl font-bold mb-3">BUMDes Tentram</h3>
@@ -219,6 +275,87 @@
       </div>
     </div>
   </footer>
+
+  <!-- JavaScript: Jam, Tanggal, Cuaca, Mode Gelap & Animasi Gulir -->
+  <script>
+    // 1. Toggle Mode Gelap / Terang
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 2. Jam, Hari & Tanggal Real-Time (WIB)
+    function updateDateTime() {
+      const now = new Date();
+      const dateOptions = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'Asia/Jakarta'
+      };
+      const timeOptions = {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+        timeZone: 'Asia/Jakarta'
+      };
+      document.getElementById('live-date').textContent = new Intl.DateTimeFormat('id-ID', dateOptions).format(now);
+      document.getElementById('live-clock').textContent = new Intl.DateTimeFormat('id-ID', timeOptions).format(now).replace(/\./g, ':') + ' WIB';
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // 3. Cuaca Real-Time Desa Genteng, Sukasari, Sumedang (Open-Meteo API)
+    async function fetchWeather() {
+      const weatherEl = document.getElementById('live-weather');
+      try {
+        // Koordinat sekitar Desa Genteng, Kec. Sukasari, Kab. Sumedang
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.885&longitude=107.785&current_weather=true&timezone=Asia%2FJakarta');
+        const data = await res.json();
+        const temp = Math.round(data.current_weather.temperature);
+        const code = data.current_weather.weathercode;
+
+        const weatherMap = {
+          0: 'Cerah',
+          1: 'Cerah Berawan',
+          2: 'Berawan',
+          3: 'Mendung',
+          45: 'Berkabut',
+          48: 'Berkabut',
+          51: 'Gerimis Ringan',
+          53: 'Gerimis',
+          55: 'Gerimis Lebat',
+          61: 'Hujan Ringan',
+          63: 'Hujan Sedang',
+          65: 'Hujan Lebat',
+          80: 'Hujan Lokal',
+          81: 'Hujan Deras',
+          95: 'Hujan Petir'
+        };
+        const condition = weatherMap[code] || 'Berawan';
+        weatherEl.textContent = `Desa Genteng: ${temp}°C • ${condition}`;
+      } catch (e) {
+        weatherEl.textContent = 'Desa Genteng, Sumedang';
+      }
+    }
+    fetchWeather();
+    setInterval(fetchWeather, 15 * 60 * 1000); // Refresh tiap 15 menit
+
+    // 4. Animasi Gulir Halus (Reveal on Scroll)
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
