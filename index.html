@@ -33,6 +33,13 @@
     section {
       scroll-margin-top: 72px;
     }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.5s ease-in-out infinite;
+    }
   </style>
   <script>
     // Cek preferensi mode gelap/terang sebelum halaman tampil agar tidak berkedip
@@ -106,7 +113,12 @@
   </header>
 
   <!-- Hero Section -->
- <section id="beranda" class="relative overflow-hidden text-white py-20 sm:py-28 bg-cover bg-center" style="background-image: linear-gradient(to right, rgba(6, 78, 59, 0.85), rgba(15, 23, 42, 0.55)), url('suasana_desa_genteng.jpg');">
+  <section id="beranda" class="relative overflow-hidden text-white pt-10 pb-20 sm:pt-12 sm:pb-28 bg-cover bg-center" style="background-image: linear-gradient(to right, rgba(6, 78, 59, 0.85), rgba(15, 23, 42, 0.55)), url('suasana_desa_genteng.jpg');">
+    
+    <!-- Foto Aksara Sunda Wilujeng Sumping (Tanpa Background Hitam) -->
+    <div class="w-full flex justify-center mb-6 sm:mb-8 px-4">
+      <img src="wilujeng_sumping.png" alt="Wilujeng Sumping" class="h-14 sm:h-20 md:h-24 w-auto object-contain animate-float mix-blend-screen drop-shadow-md" />
+    </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <span class="inline-block bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-5">
