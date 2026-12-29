@@ -272,7 +272,58 @@
         </a>
       </div>
     </div> <!-- Slideshow Foto Kegiatan (8 Foto Otomatis - .jpeg) -->
-      <div class="mt-8 relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
+     <!-- Slideshow Foto Kegiatan (8 Foto Otomatis - Utuh & Kompak) -->
+      <div class="mt-8 relative max-w-md sm:max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700 bg-slate-900">
+        <!-- Container Gambar -->
+        <div id="kegiatan-slider" class="relative w-full h-60 sm:h-72">
+          <img src="rapat 1.jpeg" alt="Dokumentasi Rapat 1" class="slide-item absolute inset-0 w-full h-full object-contain opacity-100 transition-opacity duration-700" />
+          <img src="rapat 2.jpeg" alt="Dokumentasi Rapat 2" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+          <img src="rapat 3.jpeg" alt="Dokumentasi Rapat 3" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+          <img src="rapat 4.jpeg" alt="Dokumentasi Rapat 4" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+          <img src="rapat 5.jpeg" alt="Dokumentasi Rapat 5" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+          <img src="rapat 6.jpeg" alt="Dokumentasi Rapat 6" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+          <img src="rapat 7.jpeg" alt="Dokumentasi Rapat 7" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+          <img src="rapat 8.jpeg" alt="Dokumentasi Rapat 8" class="slide-item absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-700" />
+
+          <!-- Overlay Gradien Bawah agar Teks/Titik Jelas -->
+          <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+
+          <!-- Label Nomor Foto -->
+          <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
+            <span id="slide-caption">Dokumentasi Kegiatan (1 / 8)</span>
+          </div>
+        </div>
+
+        <!-- Tombol Kiri -->
+        <button
+          onclick="changeSlide(-1)"
+          class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-emerald-700/90 text-white w-8 h-8 rounded-full flex items-center justify-center transition text-sm"
+          aria-label="Foto sebelumnya"
+        >
+          &#10094;
+        </button>
+
+        <!-- Tombol Kanan -->
+        <button
+          onclick="changeSlide(1)"
+          class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-emerald-700/90 text-white w-8 h-8 rounded-full flex items-center justify-center transition text-sm"
+          aria-label="Foto berikutnya"
+        >
+          &#10095;
+        </button>
+
+        <!-- Titik Indikator -->
+        <div id="slide-dots" class="absolute bottom-3 right-3 flex items-center gap-1.5">
+          <button onclick="goToSlide(0)" class="dot w-2.5 h-2.5 rounded-full bg-white transition-all"></button>
+          <button onclick="goToSlide(1)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(2)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(3)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(4)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(5)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(6)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(7)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+        </div>
+      </div>
         <!-- Container Gambar -->
         <div id="kegiatan-slider" class="relative w-full h-64 sm:h-80 md:h-[420px]">
           <img src="rapat 1.jpeg" alt="Dokumentasi Rapat 1" class="slide-item absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-700" />
