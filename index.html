@@ -271,7 +271,58 @@
           Lihat Galeri & Laporan
         </a>
       </div>
-    </div>
+    </div> <!-- Slideshow Foto Kegiatan (8 Foto Otomatis - .jpeg) -->
+      <div class="mt-8 relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
+        <!-- Container Gambar -->
+        <div id="kegiatan-slider" class="relative w-full h-64 sm:h-80 md:h-[420px]">
+          <img src="rapat 1.jpeg" alt="Dokumentasi Rapat 1" class="slide-item absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-700" />
+          <img src="rapat 2.jpeg" alt="Dokumentasi Rapat 2" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="rapat 3.jpeg" alt="Dokumentasi Rapat 3" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="rapat 4.jpeg" alt="Dokumentasi Rapat 4" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="rapat 5.jpeg" alt="Dokumentasi Rapat 5" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="rapat 6.jpeg" alt="Dokumentasi Rapat 6" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="rapat 7.jpeg" alt="Dokumentasi Rapat 7" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+          <img src="rapat 8.jpeg" alt="Dokumentasi Rapat 8" class="slide-item absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+
+          <!-- Overlay Gradien Bawah agar Teks/Titik Jelas -->
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+
+          <!-- Label Nomor Foto -->
+          <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white text-xs sm:text-sm font-medium px-3 py-1 rounded-full">
+            <span id="slide-caption">Dokumentasi Kegiatan (1 / 8)</span>
+          </div>
+        </div>
+
+        <!-- Tombol Kiri -->
+        <button
+          onclick="changeSlide(-1)"
+          class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-emerald-700/90 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition"
+          aria-label="Foto sebelumnya"
+        >
+          &#10094;
+        </button>
+
+        <!-- Tombol Kanan -->
+        <button
+          onclick="changeSlide(1)"
+          class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-emerald-700/90 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition"
+          aria-label="Foto berikutnya"
+        >
+          &#10095;
+        </button>
+
+        <!-- Titik Indikator -->
+        <div id="slide-dots" class="absolute bottom-4 right-4 flex items-center gap-1.5">
+          <button onclick="goToSlide(0)" class="dot w-2.5 h-2.5 rounded-full bg-white transition-all"></button>
+          <button onclick="goToSlide(1)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(2)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(3)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(4)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(5)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(6)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+          <button onclick="goToSlide(7)" class="dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+        </div>
+      </div>
   </section>
 
   <!-- Footer / Kontak -->
@@ -417,6 +468,48 @@
         text.textContent = 'Putar Musik';
       }
     }
+  </script>
+  <!-- Script Slideshow Foto Kegiatan Otomatis -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-item');
+    const dots = document.querySelectorAll('#slide-dots .dot');
+    const caption = document.getElementById('slide-caption');
+
+    function showSlide(index) {
+      if (slides.length === 0) return;
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('opacity-100', i === currentSlide);
+        slide.classList.toggle('opacity-0', i !== currentSlide);
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.className = 'dot w-2.5 h-2.5 rounded-full bg-white transition-all';
+        } else {
+          dot.className = 'dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all';
+        }
+      });
+
+      if (caption) {
+        caption.textContent = `Dokumentasi Kegiatan (${currentSlide + 1} / ${slides.length})`;
+      }
+    }
+
+    function changeSlide(step) {
+      showSlide(currentSlide + step);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+    }
+
+    // Ganti foto otomatis setiap 3,5 detik (3500 ms)
+    setInterval(() => {
+      changeSlide(1);
+    }, 3500);
   </script>
 </body>
 </html>
