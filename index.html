@@ -446,14 +446,21 @@
   <button
     id="music-toggle"
     onclick="toggleMusic()"
-    class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-full shadow-lg border border-emerald-500/40 text-xs sm:text-sm font-semibold transition-all duration-300"
+    class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg border border-emerald-400/50 text-xs sm:text-sm font-semibold transition-all duration-300"
     title="Putar / Jeda Musik Sunda"
   >
-    <span id="music-icon" class="text-base">🎵</span>
+    <span id="music-icon" class="flex items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+    </span>
     <span id="music-text">Putar Musik</span>
   </button>
 
   <script>
+    const playIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
+    const pauseIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+
     function toggleMusic() {
       const audio = document.getElementById('bg-music');
       const icon = document.getElementById('music-icon');
@@ -461,11 +468,11 @@
 
       if (audio.paused) {
         audio.play();
-        icon.textContent = '⏸️';
+        icon.innerHTML = pauseIcon;
         text.textContent = 'Jeda Musik';
       } else {
         audio.pause();
-        icon.textContent = '🎵';
+        icon.innerHTML = playIcon;
         text.textContent = 'Putar Musik';
       }
     }
